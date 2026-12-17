@@ -46,6 +46,10 @@ This project's modifications include the restored product module blocks, officia
 - GitHub Docs, *About releases* (release asset limits: under 2 GiB per file, up to 1000 assets, no total release size limit):
   - https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases
 
+## AI assistance
+
+- This repository, its patches/scripts and the build/release documentation were prepared and handled by **DeepSeek V4.1 Flash 1214** (AI coding assistant) for the device owner, based on the owner's instructions and test results.
+
 ## Licensing / disclaimer
 
 - The repository's own patches, scripts and documentation are provided under the **Apache License 2.0** (see `LICENSE`).

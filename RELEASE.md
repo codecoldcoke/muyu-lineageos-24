@@ -10,18 +10,19 @@ It is **unofficial** and self-signed with the builder's release key.
 ## Why the OTA is split
 
 GitHub Releases allow an unlimited total release size but every single asset must be **under 2 GiB**.
-The OTA is 3,261,335,217 bytes, so it is uploaded as two parts:
+The OTA is 3,261,335,217 bytes, so it is uploaded as **9 parts** (~400MB each) to survive unreliable links:
 
 | Asset | Size (bytes) |
 |---|---:|
-| `lineage_muyu-ota.zip.part1` | 1,700,000,000 |
-| `lineage_muyu-ota.zip.part2` | 1,561,335,217 |
+| `lineage_muyu-ota.zip.part1` .. `part8` | 400,000,000 each |
+| `lineage_muyu-ota.zip.part9` | 61,335,217 |
 | `lineage_muyu-ota.zip` (joined) | 3,261,335,217 |
 
 Join instructions:
 
-- Windows: `copy /b lineage_muyu-ota.zip.part1 + lineage_muyu-ota.zip.part2 lineage_muyu-ota.zip`
-- Linux/macOS: `cat lineage_muyu-ota.zip.part* > lineage_muyu-ota.zip`
+- Linux/macOS/Git Bash: `cat lineage_muyu-ota.zip.part* > lineage_muyu-ota.zip`
+- Windows: use 7-Zip or `copy /b` with all nine part names.
+- Per-part SHA256 values are in `RELEASE-SHA256SUMS.txt`.
 
 Verify the joined file:
 

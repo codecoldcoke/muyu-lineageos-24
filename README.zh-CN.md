@@ -1,5 +1,7 @@
 **简体中文** | [English](README.md)
 
+> **AI 处理说明：** 本仓库及文档由 **DeepSeek V4.1 Flash 1214** 整理与处理。
+
 # 小米平板 7 Pro（muyu）— LineageOS 24.0 / Android 17 构建说明
 
 面向 **小米平板 7 Pro（`muyu`，SM8635）** 的非官方 **LineageOS 24.0（Android 17）** 构建记录、补丁与脚本。使用官方 **HyperOS 4.0.4** 的 vendor/ODM 预编译镜像和启动链。
@@ -112,9 +114,10 @@ adb -s <serial> sideload lineage_muyu-ota.zip
 
 见 [Releases](https://github.com/codecoldcoke/muyu-lineageos-24/releases) 与 [RELEASE.md](RELEASE.md)。
 
-- OTA 3,261,335,217 B，超过 GitHub 单文件 2GiB 限制，拆成：
-  - `lineage_muyu-ota.zip.part1` 1,700,000,000 B
-  - `lineage_muyu-ota.zip.part2` 1,561,335,217 B
+- OTA 3,261,335,217 B，超过 GitHub 单文件 2GiB 限制，拆成 **9 个分卷**（每个约 400MB，最后一个 61,335,217 B）：
+  - `lineage_muyu-ota.zip.part1` .. `part8` 各 400,000,000 B
+  - `lineage_muyu-ota.zip.part9` 61,335,217 B
+- 合并方式（Linux/macOS/Git Bash）：`cat lineage_muyu-ota.zip.part* > lineage_muyu-ota.zip`；Windows 用 7-Zip 或 `copy /b` 列出全部 9 个分卷。每个分卷的 SHA256 见 Release 里的 `RELEASE-SHA256SUMS.txt`。
 - 合并后 SHA256：`b6f0d432fc4039692928198f441c39c597c36ebaafac9128adbafad21248dcdb`
 - GitHub Release 总大小不限，但单个资产必须 <2GiB（[官方说明](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases)）。
 

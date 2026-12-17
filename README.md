@@ -1,5 +1,7 @@
 **English** | [简体中文](README.zh-CN.md)
 
+> **AI processing note:** This repository and its documentation were prepared and are maintained with **DeepSeek V4.1 Flash 1214** on behalf of the device owner.
+
 # Xiaomi Pad 7 Pro (muyu) — LineageOS 24.0 / Android 17 build notes
 
 Unofficial build notes, device configuration, patches and scripts for bringing **LineageOS 24.0 (Android 17)** up on **Xiaomi Pad 7 Pro (`muyu`, SM8635)** using the official **HyperOS 4.0.4** vendor/ODM prebuilts and boot chain.
@@ -184,14 +186,14 @@ b2e21ec77d2913b8bbefb54f19308229a7729ff75319b8060dd4be110aa9eda4  boot.img
 8057a8944d5dee402ee7dfae7bfaae27b824e79dd385cdefdce26874746267fe  dtbo.img
 ```
 
-OTA release assets are split because GitHub enforces **<2 GiB per file** (total release size is unlimited):
+OTA release assets are split because GitHub enforces **<2 GiB per file** (total release size is unlimited). final5 uses **9 parts** (~400MB each; the last is 61,335,217 B):
 
 ```text
-lineage_muyu-ota.zip.part1  1,700,000,000 B
-lineage_muyu-ota.zip.part2  1,561,335,217 B
+lineage_muyu-ota.zip.part1 .. part8   400,000,000 B each
+lineage_muyu-ota.zip.part9             61,335,217 B
 ```
 
-Join on Windows: `copy /b lineage_muyu-ota.zip.part1 + lineage_muyu-ota.zip.part2 lineage_muyu-ota.zip`; on Linux/macOS: `cat lineage_muyu-ota.zip.part* > lineage_muyu-ota.zip`. Verify SHA256 `b6f0d432…`.
+Join on Linux/macOS/Git Bash: `cat lineage_muyu-ota.zip.part* > lineage_muyu-ota.zip`. On Windows use 7-Zip or `copy /b` with all nine part names. Verify SHA256 `b6f0d432…`. Per-part hashes are in the Release's `RELEASE-SHA256SUMS.txt`.
 
 ## Known limitations
 
