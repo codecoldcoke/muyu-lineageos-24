@@ -1,0 +1,18 @@
+<manifest>
+  <remote name="github" fetch="https://github.com/" />
+
+  <project path="device/xiaomi/muyu"
+           name="codecoldcoke/android_device_xiaomi_muyu"
+           remote="github" revision="main" />
+  <project path="device/xiaomi/sm8635-common"
+           name="codecoldcoke/android_device_xiaomi_sm8635-common"
+           remote="github" revision="main" />
+
+  <!--
+    vendor/xiaomi/muyu blobs and vendor/xiaomi/muyu/radio firmware are NOT in git.
+    Extract the blobs from your own official HyperOS 4.0.4 base, or use an
+    official/community vendor repository for this device, then run:
+      python3 scripts/update-official-firmware-sha1.py \
+        --lineage-root <lineage> --official-images <hyperos/images>
+  -->
+</manifest>

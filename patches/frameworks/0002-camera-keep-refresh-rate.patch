@@ -1,0 +1,33 @@
+From: muyu-lineageos contributors <noreply@example.invalid>
+Subject: [PATCH] camera: keep normal display refresh rate while camera is active
+
+---
+ frameworks/base/services/core/java/com/android/server/camera/CameraServiceProxy.java | patched for Xiaomi Pad 7 Pro (muyu)
+---
+--- a/frameworks/base/services/core/java/com/android/server/camera/CameraServiceProxy.java
++++ b/frameworks/base/services/core/java/com/android/server/camera/CameraServiceProxy.java
+@@ -1598,13 +1598,19 @@
+                     }
+                     // If not already active, notify window manager about this new package using a
+                     // camera
+                     if (!alreadyActivePackage) {
+-                        WindowManagerInternal wmi =
+-                                LocalServices.getService(WindowManagerInternal.class);
+-                        float minFps = getMinFps(cameraState);
+-                        wmi.addRefreshRateRangeForPackage(clientName,
+-                                minFps, MAX_PREVIEW_FPS);
++                        // Muyu: do not clamp the display refresh rate down while the camera
++                        // is active. Keep the user's normal refresh policy; set
++                        // persist.muyu.camera_low_refresh=1 to restore the stock range.
++                        if (android.os.SystemProperties.getBoolean(
++                                "persist.muyu.camera_low_refresh", false)) {
++                            WindowManagerInternal wmi =
++                                    LocalServices.getService(WindowManagerInternal.class);
++                            float minFps = getMinFps(cameraState);
++                            wmi.addRefreshRateRangeForPackage(clientName,
++                                    minFps, MAX_PREVIEW_FPS);
++                        }
+                     }
+ 
+                     // Update activity events
+                     CameraUsageEvent newEvent = new CameraUsageEvent(

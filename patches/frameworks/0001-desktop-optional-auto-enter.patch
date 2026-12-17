@@ -1,0 +1,23 @@
+From: muyu-lineageos contributors <noreply@example.invalid>
+Subject: [PATCH] shell: make desktop auto-enter optional on internal display
+
+---
+ frameworks/base/libs/WindowManager/Shell/src/com/android/wm/shell/desktopmode/desktopfirst/DesktopDisplayModeController.kt | patched for Xiaomi Pad 7 Pro (muyu)
+---
+--- a/frameworks/base/libs/WindowManager/Shell/src/com/android/wm/shell/desktopmode/desktopfirst/DesktopDisplayModeController.kt
++++ b/frameworks/base/libs/WindowManager/Shell/src/com/android/wm/shell/desktopmode/desktopfirst/DesktopDisplayModeController.kt
+@@ -271,9 +271,13 @@
+                 hasAnyTouchpadDevice,
+                 hasAnyPhysicalKeyboardDevice,
+             )
+             if (hasAnyTouchpadDevice && hasAnyPhysicalKeyboardDevice) {
+-                return true
++                // Muyu: keep desktop mode optional on the internal display. Do not
++                // auto-enter desktop-first just because the keyboard/touchpad is attached;
++                // external displays still auto-enter via the branch above. Set
++                // persist.muyu.desktop_auto_enter=1 to restore the stock auto behavior.
++                return SystemProperties.getBoolean("persist.muyu.desktop_auto_enter", false)
+             }
+             if (Flags.enableDesktopFirstLaptopStateBugfix()) {
+                 logV(
+                     "canDesktopFirstModeBeEnabledOnDefaultDisplay: isDesktopFirstDeviceState=%b",
